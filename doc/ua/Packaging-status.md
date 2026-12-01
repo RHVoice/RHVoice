@@ -8,12 +8,12 @@ RHVoice доступний у нижченаведених дистрибути�
 
 ## ALT Linux
 
-Можна встановити з [Sisyphus,](https://packages.altlinux.org/en/sisyphus/srpms/RHVoice/) [p11](https://packages.altlinux.org/en/p11/srpms/RHVoice/) и [p10.](https://packages.altlinux.org/en/p10/srpms/RHVoice/)
+Можна встановити з [Sisyphus](https://packages.altlinux.org/en/sisyphus/srpms/RHVoice/) та стабільних гілок, починаючи з [p11](https://packages.altlinux.org/en/p11/srpms/RHVoice/).
 
 Команди встановлення:
 
 ```bash
-# apt-get install RHVoice-<Lang>-<name>
+# apt-get install RHVoice-<Lang>-<name> spd-module-rhvoice
 ```
 
 ## Arch Linux
