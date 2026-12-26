@@ -31,4 +31,5 @@
   <string name="add">Add</string>
   <string name="remove">Remove</string>
   <string name="config_file">Configuration file</string>
+  <string name="no_file_picker">No app found for choosing files</string>
 </resources>

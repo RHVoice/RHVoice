@@ -16,6 +16,7 @@
 
 package com.github.olga_yakovleva.rhvoice.android;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -23,6 +24,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -106,7 +108,7 @@ public final class SettingsListFragment extends PreferenceFragmentCompat impleme
         addDictPref.setKey("language." + code3 + ".add_user_dict");
         addDictPref.setTitle(R.string.add);
         addDictPref.setOnPreferenceClickListener(p -> {
-            openUserDict.launch(new String[]{"text/plain"});
+            openDocument(openUserDict, "text/plain");
             return true;
         });
         dCat.addPreference(addDictPref);
@@ -183,6 +185,14 @@ public final class SettingsListFragment extends PreferenceFragmentCompat impleme
         getPreferenceManager().getSharedPreferences().unregisterOnSharedPreferenceChangeListener(this);
     }
 
+    private void openDocument(ActivityResultLauncher<String[]> launcher, String type) {
+        try {
+            launcher.launch(new String[]{type});
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(requireContext(), R.string.no_file_picker, Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void onUserDictSelected(Uri uri) {
         if (uri == null)
             return;
@@ -232,7 +242,7 @@ public final class SettingsListFragment extends PreferenceFragmentCompat impleme
 
     private boolean onConfigFilePrefChange(Preference pref, Object val) {
         if ((Boolean) val) {
-            openConfigFile.launch(new String[]{"*/*"});
+            openDocument(openConfigFile, "*/*");
             return false;
         } else {
             Config.deleteConfigFile(requireActivity());
