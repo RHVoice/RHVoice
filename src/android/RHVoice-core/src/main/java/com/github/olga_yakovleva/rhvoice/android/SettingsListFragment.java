@@ -162,7 +162,9 @@ public final class SettingsListFragment extends PreferenceFragmentCompat impleme
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         RecyclerView recyclerView = view.findViewById(androidx.preference.R.id.recycler_view);
-        InsetUtil.setInsets(recyclerView, (left, top, right, bottom) -> recyclerView.setPadding(left, 0, right, bottom));
+        final boolean hasToolbar = getParentFragment() != null;
+        InsetUtil.setInsets(recyclerView, (left, top, right, bottom) ->
+            recyclerView.setPadding(left, hasToolbar ? 0 : top, right, bottom));
     }
 
     @Override
